@@ -1,2 +1,2 @@
 # new-py-labs
-repo for latest python lab
+repo for last(?) python lab
