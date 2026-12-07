@@ -22,19 +22,27 @@ def main() -> None:
     for index, column_header in enumerate(header_row):
         print(index, column_header)
 
-    rates = []
+    dates, rates = [], []
     for row in reader:
-        rate = float(row[1])
-        rates.append(rate)
+        try:
+            current_date = datetime.strptime(row[0], "%Y-%m-%d")
+            rate = float(row[1])
+        except ValueError:
+            print(f"Missing or invalid data for row {row}")
+        else:
+            dates.append(current_date)
+            rates.append(rate)
+            
 
     plt.style.use('seaborn-v0_8')
     fig, ax = plt.subplots()
     
-    ax.plot(rates, color='darkcyan')
+    ax.plot(dates, rates, color='darkcyan')
     ax.set_title("Ohio Unemployment Rate (By Month): 1976-2022", fontsize=20)
     ax.set_xlabel("Date", fontsize=14)
     ax.set_ylabel("Unemp Rate", fontsize=14)
     ax.tick_params(labelsize=14)
+
     plt.show()
 
 
