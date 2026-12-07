@@ -11,7 +11,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 
 def main() -> None:
-    """Read OHUR.csv and display data in image"""
+    """Read OHUR.csv and extract unemployment rates into an image"""
     path = Path("OHUR.csv") 
     lines = path.read_text().splitlines()
 
@@ -21,5 +21,12 @@ def main() -> None:
     for index, column_header in enumerate(header_row):
         print(index, column_header)
 
+    rates = []
+    for row in reader:
+        rate = float(row[1])
+        rates.append(rate)
+
+    print(rates)
+    
 if __name__ == '__main__':
     main()
