@@ -2,7 +2,8 @@
 Name: Lab 16
 Author: Jordan Mensah
 Purpose: Parse data from OHUR.csv and generate a time series plot as an image using matplotlib
-Starter Code: N/A (for now)
+Starter Code (r):
+
 Date: 12/4/26
 """
 import csv
@@ -26,7 +27,17 @@ def main() -> None:
         rate = float(row[1])
         rates.append(rate)
 
-    print(rates)
+    plt.style.use('seaborn-v0_8')
+    fig, ax = plt.subplots()
+    
+    ax.plot(rates, color='darkcyan')
+    ax.set_title("Ohio Unemployment Rate (By Month): 1976-2022", fontsize=20)
+    ax.set_xlabel("Date", fontsize=14)
+    ax.set_ylabel("Unemp Rate", fontsize=14)
+    ax.tick_params(labelsize=14)
+    plt.show()
+
+
     
 if __name__ == '__main__':
     main()
